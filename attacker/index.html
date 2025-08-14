@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Win a Prize!</title>
+  <style>
+    html, body { height:100%; margin:0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial; display:flex; align-items:center; justify-content:center; background:#f6f7fb; }
+    .wrap { position:relative; width:480px; height:300px; background:#fff; border:1px solid #e5e7eb; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.08); padding:24px; }
+    h1 { margin:0 0 8px 0; font-size:22px; }
+    p { margin:0 0 16px 0; color:#555; }
+    .cta { pointer-events:none; position:absolute; left:24px; bottom:24px; padding:14px 20px; border-radius:12px; background:#22c55e; color:#fff; border:0; font-weight:700; }
+    /* DEBUG: show the iframe so you can click the real victim button */
+    #trap {
+        position:absolute;
+        left:24px;           /* align with fake button */
+        bottom:24px;
+        width:190px;         /* roughly button width */
+        height:48px;         /* button height */
+        opacity:0.01;        /* nearly invisible */
+        z-index:999;
+        border:0;
+        pointer-events:auto; /* iframe receives the click */
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎁 Click to claim your reward!</h1>
+    <p>You're the lucky visitor today. Click the green button to spin the wheel.</p>
+
+    <!-- Fake button (will be used later). In DEBUG we disable it so clicks go to the iframe. -->
+    <button class="cta" style="pointer-events:none;">Spin the Wheel</button>
+
+    <!-- Load the victim page -->
+    <iframe id="trap" src="http://localhost:3000"></iframe>
+  </div>
+</body>
+</html>

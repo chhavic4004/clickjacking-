@@ -1,0 +1,12 @@
+{
+  "name": "clickjacking-step1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Step 1: Demonstrate a clickjacking vulnerability with separate victim and attacker servers.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
